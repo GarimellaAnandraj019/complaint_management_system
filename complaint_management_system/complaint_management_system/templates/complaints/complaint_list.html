@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My Complaints · CampusCare{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR RECORDS</p><h1>My complaints</h1><p class="muted">Review the status of every complaint you submitted.</p></div><a class="btn primary" href="{% url 'complaint_create' %}">＋ New complaint</a></div>
+<form method="get" class="filter-form"><label for="status">Filter by status</label><select name="status" id="status"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn secondary" type="submit">Apply</button></form>
+<section class="panel">
+{% if complaints %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Subject</th><th>Category</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>{% for complaint in complaints %}<tr><td>#{{ complaint.id }}</td><td class="strong">{{ complaint.subject }}</td><td>{{ complaint.category }}</td><td>{{ complaint.created_at|date:"d M Y" }}</td><td><span class="status {{ complaint.status|slugify }}">{{ complaint.status }}</span></td><td><a href="{% url 'complaint_detail' complaint.pk %}">View</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><h3>No matching complaints</h3><p class="muted">Try another filter or submit a new complaint.</p></div>{% endif %}
+</section>
+{% endblock %}

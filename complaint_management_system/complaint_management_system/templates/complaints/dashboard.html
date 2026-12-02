@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CampusCare{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">STUDENT PORTAL</p><h1>Your complaint dashboard</h1><p class="muted">Submit an issue and follow its progress from one place.</p></div>
+  <a class="btn primary" href="{% url 'complaint_create' %}">＋ Submit complaint</a>
+</section>
+<div class="stats">
+  <div class="stat-card"><span>Total complaints</span><strong>{{ total_count }}</strong></div>
+  <div class="stat-card"><span>Submitted</span><strong>{{ submitted_count }}</strong></div>
+  <div class="stat-card"><span>In progress</span><strong>{{ progress_count }}</strong></div>
+  <div class="stat-card"><span>Resolved</span><strong>{{ resolved_count }}</strong></div>
+</div>
+<section class="panel">
+  <div class="section-heading"><div><h2>Recent complaints</h2><p class="muted">Your latest submissions</p></div><a href="{% url 'complaint_list' %}">View all →</a></div>
+  {% if complaints %}
+    <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Category</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for complaint in complaints %}<tr><td class="strong">{{ complaint.subject }}</td><td>{{ complaint.category }}</td><td>{{ complaint.created_at|date:"d M Y" }}</td><td><span class="status {{ complaint.status|slugify }}">{{ complaint.status }}</span></td><td><a href="{% url 'complaint_detail' complaint.pk %}">Details</a></td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty"><h3>No complaints yet</h3><p class="muted">When you submit a complaint, it will appear here.</p><a class="btn primary" href="{% url 'complaint_create' %}">Submit your first complaint</a></div>{% endif %}
+</section>
+{% endblock %}

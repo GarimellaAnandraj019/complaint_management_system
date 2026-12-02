@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CampusCare{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{% url 'dashboard' %}">CampusCare</a>
+    <div class="nav-links">
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'complaint_list' %}">My Complaints</a>
+        <a class="nav-button" href="{% url 'complaint_create' %}">New Complaint</a>
+        {% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+        <span class="welcome">Hi, {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="logout-form">{% csrf_token %}<button class="link-button" type="submit">Logout</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a class="nav-button" href="{% url 'register' %}">Create account</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="container">
+    {% if messages %}
+      {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>CampusCare · Django Complaint Management System</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Complaint #{{ complaint.id }} · CampusCare{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COMPLAINT #{{ complaint.id }}</p><h1>{{ complaint.subject }}</h1><p class="muted">Submitted on {{ complaint.created_at|date:"d F Y, h:i A" }}</p></div><span class="status large {{ complaint.status|slugify }}">{{ complaint.status }}</span></div>
+<section class="panel detail-panel">
+  <div class="detail-grid"><div><span class="detail-label">Category</span><strong>{{ complaint.category }}</strong></div><div><span class="detail-label">Last updated</span><strong>{{ complaint.updated_at|date:"d M Y, h:i A" }}</strong></div></div>
+  <h3>Complaint description</h3><p class="preserve">{{ complaint.description }}</p>
+  <hr><h3>Response from administration</h3>
+  {% if complaint.admin_response %}<p class="preserve">{{ complaint.admin_response }}</p>{% else %}<p class="muted">No response has been added yet. Please check again later.</p>{% endif %}
+  <a class="btn secondary" href="{% url 'complaint_list' %}">← Back to complaints</a>
+</section>
+{% endblock %}

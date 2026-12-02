@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login · CampusCare{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <p class="eyebrow">WELCOME BACK</p><h1>Login to CampusCare</h1>
+  <p class="muted">Track and manage your submitted complaints.</p>
+  <form method="post" class="form-card">{% csrf_token %}
+    {{ form.as_p }}
+    {% if form.errors %}<p class="error">Username or password is incorrect.</p>{% endif %}
+    <button class="btn primary full" type="submit">Login</button>
+  </form>
+  <p class="muted center">New here? <a href="{% url 'register' %}">Create an account</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    container_name: complaint_management_web
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8001:8000"
+    volumes:
+      - .:/app
+      - sqlite_data:/app/data
+    environment:
+      - DEBUG=1
+      - SECRET_KEY=dev-only-change-this-key
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
